@@ -1,6 +1,6 @@
 import React from "react";
 
-function Search({ searchTerm, onSearchChange }) {
+export default function Search({ searchTerm, onSearchChange }) {
   return (
     <div className="searchbar">
       <label htmlFor="search">Search Plants:</label>
@@ -14,5 +14,3 @@ function Search({ searchTerm, onSearchChange }) {
     </div>
   );
 }
-
-export default Search;

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
-function NewPlantForm({ onAddPlant }) {
-  // Controlled inputs for each field of the new plant form
+export default function NewPlantForm({ onAddPlant }) {
+ 
   const [name, setName] = useState("");
   const [image, setImage] = useState("");
   const [price, setPrice] = useState("");
@@ -10,8 +10,6 @@ function NewPlantForm({ onAddPlant }) {
     e.preventDefault();
 
     const newPlant = { name, image, price };
-
-    // POST the new plant to the backend
     fetch("http://localhost:6001/plants", {
       method: "POST",
       headers: {
@@ -21,9 +19,7 @@ function NewPlantForm({ onAddPlant }) {
     })
       .then((response) => response.json())
       .then((createdPlant) => {
-        // Pass the plant returned by the server (with its new id) up to PlantPage
         onAddPlant(createdPlant);
-        // Reset the form fields after a successful submission
         setName("");
         setImage("");
         setPrice("");
@@ -61,5 +57,3 @@ function NewPlantForm({ onAddPlant }) {
     </div>
   );
 }
-
-export default NewPlantForm;

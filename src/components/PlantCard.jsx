@@ -1,10 +1,7 @@
 import React, { useState } from "react";
 
-function PlantCard({ plant }) {
+export default function PlantCard({ plant }) {
   const { name, image, price } = plant;
-
-  // Local state to track stock status for this individual card
-  // This does NOT persist to the backend, just updates the UI
   const [isInStock, setIsInStock] = useState(true);
 
   function handleStockClick() {
@@ -26,5 +23,3 @@ function PlantCard({ plant }) {
     </li>
   );
 }
-
-export default PlantCard;

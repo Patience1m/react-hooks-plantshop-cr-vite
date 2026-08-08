@@ -76,6 +76,13 @@ npm run test
 - **Search:** Type into the search bar to filter plants by name. Clearing the
   search box brings back the full list.
 
+## Features Checklist
+
+- [x] Fetch and display all plants on page load (`useEffect` + `fetch`)
+- [x] Add a new plant via form submission (`POST` request, updates state)
+- [x] Mark a plant as "Out of Stock" / "In Stock" (local UI state)
+- [x] Search/filter plants by name (case-insensitive)
+
 ## API
 
 The backend runs locally on `http://localhost:6001`.

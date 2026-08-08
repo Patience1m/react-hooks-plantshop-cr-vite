@@ -1,48 +1,88 @@
-# Phase 2 Code Challenge: Plantsy
+# Plantsy 🌱
 
-## Demo
+Plantsy is a plant shop admin app built with React. It connects to a JSON
+backend to display, add, and search for plants, and lets you mark items as
+out of stock.
 
-Use this gif as an example of how the app should work.
+This project was built as part of a lab exercise on data fetching in React
+using `useEffect`, form submission handling, and client-side filtering.
 
-![Demo GIF](./demo.gif)
+## Description
 
-## Instructions
+Plantsy allows a shop admin to:
 
-Welcome to Plantsy! You've been tasked with building out some features for the
-admin side of a plant store. The designers have put together the components and
-CSS. Now it's up to you to bring the features to life by adding stateful logic
-as well as persisting data to the backend via our API.
+- View all plants in the shop on page load
+- Add a new plant to the shop via a form (persists to the backend)
+- Mark a plant as "In Stock" or "Out of Stock" (UI only, does not persist)
+- Search for plants by name and see the list filter in real time
 
-Your job will be to make our app work according to the user stories you will
-find the [Deliverables](#Deliverables) section.
+## Tech Stack
 
-## Setup
+- React (Vite)
+- JSON Server (mock backend)
+- Vitest + React Testing Library (test suite)
 
-1. Run `npm install` in your terminal.
-2. Run `npm run server`. This will run your backend on port `6001`.
-3. In a new terminal, run `npm run dev`.
+## Getting Started
 
-Make sure to open [http://localhost:6001/plants](http://localhost:6001/plants)
-in the browser to verify that your backend is working before you proceed!
+### Prerequisites
 
-## Endpoints
+- Node.js and npm installed
 
-The base URL for your backend is: `http://localhost:6001`
+### Installation
 
-## Deliverables
+Clone the repo and install dependencies:
 
-As a user:
+```bash
+git clone https://github.com/YOUR-USERNAME/react-hooks-plantshop-cr-vite.git
+cd react-hooks-plantshop-cr-vite
+npm install
+```
 
-1. When the app starts, I can see all plants.
-2. I can add a new plant to the page by submitting the form.
-3. I can mark a plant as "sold out".
-4. I can search for plants by their name and see a filtered list of plants.
+### Running the app
 
-### Endpoints for Core Deliverables
+You'll need two terminal windows:
 
-#### GET /plants
+**Terminal 1 — start the backend (runs on port 6001):**
 
-Example Response:
+```bash
+npm run server
+```
+
+**Terminal 2 — start the frontend:**
+
+```bash
+npm run dev
+```
+
+Then open the local URL Vite prints in your terminal (usually
+`http://localhost:5173`).
+
+### Running tests
+
+```bash
+npm run test
+```
+
+## Usage
+
+- **View plants:** All plants load automatically from the backend when the
+  page opens.
+- **Add a plant:** Fill in the name, image URL, and price in the "New Plant"
+  form and click **Add Plant**. The plant is saved to the backend and appears
+  on the page immediately.
+- **Mark out of stock:** Click the **In Stock** button on any plant card to
+  toggle it to **Out of Stock** (and back). This only changes what's shown on
+  screen — it isn't saved to the backend.
+- **Search:** Type into the search bar to filter plants by name. Clearing the
+  search box brings back the full list.
+
+## API
+
+The backend runs locally on `http://localhost:6001`.
+
+### `GET /plants`
+
+Returns an array of all plants.
 
 ```json
 [
@@ -51,43 +91,36 @@ Example Response:
     "name": "Aloe",
     "image": "./images/aloe.jpg",
     "price": 15.99
-  },
-  {
-    "id": 2,
-    "name": "ZZ Plant",
-    "image": "./images/zz-plant.jpg",
-    "price": 25.98
   }
 ]
 ```
 
-#### POST `/plants`
+### `POST /plants`
 
-Required Headers:
+Creates a new plant.
 
-```js
-{
-  "Content-Type": "application/json"
-}
+Headers:
+
+```json
+{ "Content-Type": "application/json" }
 ```
 
-Request Object:
+Request body:
 
 ```json
 {
   "name": "string",
   "image": "string",
-  "price": number
+  "price": "number"
 }
 ```
 
-Example Response:
+Response: the newly created plant object, including its generated `id`.
 
-```json
-{
-  "id": 1,
-  "name": "Aloe",
-  "image": "./images/aloe.jpg",
-  "price": 15.99
-}
-```
+## Project Status
+
+Complete — all core deliverables implemented and passing the test suite.
+
+## Author
+
+Built by Patience Mutisya as part of a React hooks lab.
